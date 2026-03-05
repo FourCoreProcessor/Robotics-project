@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EEG Controlled Colour Picking Robotic Arm</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="image3.jpg" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="main-nav">
+        <div class="nav-left">
+          <img src="image3.jpg" class="nav-logo" />
+          <span class="course-title">
+            22AIE214 — Introduction to AI & Robotics
+          </span>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#objectives">Objectives</a></li>
+          <li><a href="#course-mapping">Course Mapping</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#methodology">Methodology</a></li>
+          <li><a href="#doosan-api">Doosan API</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#references">References</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <h1>EEG Controlled Colour Picking Robotic Arm</h1>
+        <p class="subtitle">
+          Brain-Computer Interface for Intelligent Object Manipulation
+        </p>
+        <p class="summary">
+          This project integrates EEG signal acquisition with computer vision
+          and inverse kinematics to build a colour-picking robotic arm
+          controlled via a brain-computer interface. The system demonstrates
+          real-time classification, object detection, and precise manipulation.
+        </p>
+        <a href="#overview" class="btn">View Project Overview</a>
+      </div>
+    </section>
+
+    <section id="overview" class="container section">
+      <h2>Project Overview</h2>
+      <p>
+        This academic project is aimed at developing a proof-of-concept enabling
+        users to command a robotic arm using EEG signals. It combines hardware,
+        signal processing, and machine learning to manipulate coloured objects
+        intelligently.
+      </p>
+    </section>
+
+    <section id="objectives" class="container section">
+      <h2>Project Objectives</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>EEG Acquisition</h3>
+          <p>
+            Acquire EEG signals using OpenBCI Cyton board to capture brain
+            activity.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Signal Classification</h3>
+          <p>
+            Classify EEG signals into control commands using machine learning
+            models trained on extracted features.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Vision System</h3>
+          <p>
+            Detect coloured objects in the workspace using a camera-based vision
+            pipeline.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Robotic Control</h3>
+          <p>
+            Control the robotic arm using inverse kinematics for accurate
+            movement.
+          </p>
+        </div>
+        <div class="card">
+          <h3>System Integration</h3>
+          <p>
+            Integrate EEG, vision, and robot control in real-time for seamless
+            operation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="course-mapping" class="container section">
+      <h2>Course Mapping</h2>
+      <table class="course-table">
+        <thead>
+          <tr>
+            <th>Course Unit</th>
+            <th>Project Objective</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Signal Processing</td>
+            <td>Acquire EEG signals and filter noise</td>
+          </tr>
+          <tr>
+            <td>Machine Learning</td>
+            <td>Classify EEG commands</td>
+          </tr>
+          <tr>
+            <td>Computer Vision</td>
+            <td>Detect coloured objects</td>
+          </tr>
+          <tr>
+            <td>Control Systems</td>
+            <td>Inverse kinematics for robotic arm</td>
+          </tr>
+          <tr>
+            <td>Robotics</td>
+            <td>Integration of sensors and actuators</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="architecture" class="container section">
+      <h2>System Architecture</h2>
+      <div class="diagram">
+        <div class="block">EEG Acquisition</div>
+        <div class="arrow">→</div>
+        <div class="block">Signal Processing</div>
+        <div class="arrow">→</div>
+        <div class="block">Feature Extraction</div>
+        <div class="arrow">→</div>
+        <div class="block">ML Classification</div>
+        <div class="arrow">→</div>
+        <div class="block">Colour Detection</div>
+        <div class="arrow">→</div>
+        <div class="block">Inverse Kinematics</div>
+        <div class="arrow">→</div>
+        <div class="block">Robotic Arm &amp; Gripper</div>
+      </div>
+      <p class="diagram-description">
+        The architecture outlines the data flow from EEG acquisition through
+        processing, classification, and control of the robotic arm with feedback
+        loops from 3D camera.
+      </p>
+    </section>
+
+    <section id="methodology" class="container section">
+      <h2>Methodology</h2>
+      <div class="subsection">
+<h3>1. EEG Acquisition</h3>
+
+<h4>1.1 OpenBCI GUI</h4>
+
+<ul>
+<li>OpenBCI GUI is the official software used to visualize and record EEG signals.</li>
+<li>Provides real-time brain signal monitoring from the Cyton board.</li>
+<li>Allows configuration of sampling rate, channels, and data streaming.</li>
+<li>Includes built-in filters, impedance checking, and signal quality monitoring.</li>
+<li>EEG recordings can be exported as CSV files for further processing.</li>
+<li>Used in this project to collect motor imagery EEG data (left hand / right hand).</li>
+</ul>
+
+<h4>1.2 Cyton Board</h4>
+
+<div class="method-image">
+  <img src="cytonandhelmet.png" alt="OpenBCI Ultracortex Headset and Cyton Board">
+</div>
+
+<ul>
+<li>Cyton Board is the EEG acquisition hardware developed by OpenBCI.</li>
+<li>Uses the ADS1299 analog front-end for high-precision EEG measurement.</li>
+<li>Supports 8 EEG channels with high resolution.</li>
+<li>Sampling rate typically 250 Hz.</li>
+<li>Designed for non-invasive brain signal acquisition.</li>
+<li>Transmits EEG data wirelessly to the computer via the RF dongle.</li>
+</ul>
+
+<h4>1.3 RF Dongle</h4>
+<ul>
+<li>The RF Dongle acts as a wireless communication bridge between the Cyton board and the computer.</li>
+<li>Connects to the computer through a USB port.</li>
+<li>Receives EEG data packets transmitted by the Cyton board.</li>
+<li>Ensures low-latency real-time data streaming.</li>
+<li>Allows the OpenBCI GUI or Python programs to access live EEG signals.</li>
+</ul>
+
+<h4>1.4 EEG Data Collection</h4>
+<ul>
+<li>EEG data was collected using the OpenBCI Ultracortex Mark IV headset.</li>
+<li>The headset contains 8 electrodes (channels) connected to the Cyton board.</li>
+<li>The EEG signals are streamed from the Cyton board to the laptop using an RF dongle.</li>
+<li>Using the OpenBCI GUI, the received signals are visualized and stored as CSV files.</li>
+<li>We created our own dataset using the collected EEG signals.</li>
+</ul>
+
+<h4>1.5 Characteristics of Data Collected</h4>
+<ul>
+<li>EEG data was sampled at a rate of 250 Hz.</li>
+<li>Each recording had a duration of 30 seconds.</li>
+<li>30 samples were collected for left-hand motor imagery.</li>
+<li>30 samples were collected for right-hand motor imagery.</li>
+</ul>
+
+</div>
+      <div class="subsection">
+
+<h3>2. Signal Processing</h3>
+
+<h4>2.1 Normalization</h4>
+<ul>
+<li>EEG signals are normalized using z-score normalization.</li>
+<li>Removes amplitude differences between channels.</li>
+<li>Improves numerical stability for machine learning algorithms.</li>
+</ul>
+
+<h4>2.2 Bandpass Filtering</h4>
+<ul>
+<li>EEG signals are filtered using a Butterworth bandpass filter.</li>
+<li>Frequency range used: 8 – 30 Hz.</li>
+<li>This range captures important motor imagery rhythms:</li>
+<ul>
+<li>Mu band: 8 – 12 Hz</li>
+<li>Beta band: 13 – 30 Hz</li>
+</ul>
+<li>Filter order: 4.</li>
+<li>Forward-backward filtering (filtfilt) is used to prevent phase distortion.</li>
+<li>The filter removes:</li>
+<ul>
+<li>Low-frequency drift</li>
+<li>High-frequency noise</li>
+<li>Muscle artifacts</li>
+</ul>
+</ul>
+
+<h4>2.3 Sliding Window Segmentation</h4>
+<ul>
+<li>Continuous EEG signals are divided into overlapping time windows.</li>
+<li>Window size: 750 samples.</li>
+<li>Step size: 375 samples.</li>
+<li>Overlap: 50%.</li>
+<li>Sampling rate: 250 Hz.</li>
+<li>Each window represents approximately 3 seconds of EEG data.</li>
+<li>Sliding windows increase the number of training samples and capture temporal variations in brain activity.</li>
+</ul>
+
+</div>
+        
+      <div class="subsection">
+
+<h3>3. Feature Extraction</h3>
+
+<h4>3.1 Common Spatial Patterns (CSP)</h4>
+<ul>
+<li>Common Spatial Patterns (CSP) is used to extract discriminative features from EEG signals.</li>
+<li>CSP is a spatial filtering technique widely used in Brain-Computer Interface (BCI) systems.</li>
+<li>It enhances the differences between left-hand and right-hand motor imagery signals.</li>
+<li>CSP maximizes the variance for one class while minimizing it for the other class.</li>
+<li>EEG data is reshaped to the format (samples, channels, time) before applying CSP.</li>
+<li>Number of CSP components used: 6.</li>
+<li>CSP transforms EEG signals into spatially filtered components.</li>
+<li>The log variance of each component is used as the final feature representation.</li>
+</ul>
+
+<h4>3.2 Feature Scaling</h4>
+<ul>
+<li>Extracted CSP features are standardized using the StandardScaler method.</li>
+<li>This ensures that all features have zero mean and unit variance.</li>
+<li>Feature scaling prevents features with large magnitudes from dominating the learning algorithm.</li>
+<li>After scaling, the final feature vector contains 6 dimensions corresponding to the CSP components.</li>
+<li>These features are then passed to the Random Forest classifier for classification.</li>
+</ul>
+
+</div>
+
+<div class="subsection">
+
+<h3>4. Machine Learning Classification</h3>
+
+<h4>4.1 Random Forest Classifier</h4>
+<ul>
+<li>A Random Forest classifier is used for EEG signal classification.</li>
+<li>The model is trained using labeled motor imagery feature vectors obtained from the CSP feature extraction stage.</li>
+<li>Random Forest is an ensemble learning algorithm that combines multiple decision trees.</li>
+<li>Each decision tree is trained using different bootstrap samples of the training data.</li>
+<li>This ensemble approach improves robustness and reduces overfitting.</li>
+<li>The model learns to distinguish between left-hand and right-hand motor imagery patterns.</li>
+</ul>
+
+<h4>4.2 Ensemble Prediction</h4>
+<ul>
+<li>Each decision tree in the forest produces a class prediction.</li>
+<li>The outputs of all trees are aggregated to obtain the final prediction.</li>
+<li>Majority voting is used to determine the predicted class.</li>
+<li>Ensemble learning improves generalization performance compared to a single decision tree.</li>
+</ul>
+
+<h4>4.3 Class Mapping for Robot Control</h4>
+<ul>
+<li>Class 0 corresponds to left-hand motor imagery.</li>
+<li>Class 1 corresponds to right-hand motor imagery.</li>
+<li>The predicted class determines the control command sent to the robotic system.</li>
+<li>The output class is mapped to a specific cube color for the pick-and-place task.</li>
+<li>This command triggers the robotic arm to move toward the corresponding colored object.</li>
+</ul>
+
+</div>
+<div class="subsection">
+
+<div class="subsection">
+
+<h3>5. Colour Detection</h3>
+
+<h4>5.1 Image Acquisition</h4>
+<ul>
+<li>An Intel RealSense RGB-D camera is used for image acquisition.</li>
+<li>The camera captures RGB images of the workspace containing the colored cubes.</li>
+<li>The depth sensor simultaneously provides distance information for the detected objects.</li>
+</ul>
+
+<h4>5.2 Color Space Conversion</h4>
+<ul>
+<li>Captured images are converted from RGB color space to HSV color space.</li>
+<li>HSV representation improves robustness of color segmentation under varying lighting conditions.</li>
+<li>The HSV format separates color information (hue) from brightness and saturation.</li>
+</ul>
+
+<h4>5.3 Color Segmentation</h4>
+<ul>
+<li>Color thresholding is applied to generate binary masks for the target colors.</li>
+<li>Separate HSV ranges are defined for red and green color detection.</li>
+<li>Pixels within the defined HSV ranges are retained while others are discarded.</li>
+<li>This process isolates the colored objects from the background.</li>
+</ul>
+
+<h4>5.4 Noise Removal and Contour Detection</h4>
+<ul>
+<li>Morphological operations such as erosion and dilation are applied to remove noise from the binary masks.</li>
+<li>Contours are extracted from the processed binary image.</li>
+<li>Small contours are filtered using area thresholding.</li>
+<li>The largest valid contour is selected as the target cube.</li>
+</ul>
+
+<h4>5.5 Depth Estimation</h4>
+<ul>
+<li>Depth values are obtained from the RealSense depth sensor.</li>
+<li>The median depth of the detected contour is calculated.</li>
+<li>This depth value provides an accurate estimate of the object distance from the camera.</li>
+<li>The 3D position of the cube is used for robotic arm manipulation.</li>
+</ul>
+
+</div>
+    </section>
+
+    <section id="electrodes" class="container section">
+
+<h2>EEG Electrode Positions</h2>
+
+<div class="method-image">
+<img src="electrode.webp" alt="Electrode Positions">
+</div>
+
+<div class="subsection">
+
+<h3>International 10–20 EEG System</h3>
+
+<ul>
+<li>EEG electrodes are positioned according to the International 10–20 EEG System.</li>
+<li>This system defines standardized scalp locations to ensure consistent and reliable EEG recordings.</li>
+<li>In this project, eight electrodes were used to capture brain activity from different regions of the scalp.</li>
+<li>The 10-20 EEG system is a standard method to place EEG electrodes in the scalp so that brain signals can be measured consistently.</li>
+<li>It is called 10-20 because electrodes are placed at 10% or 20% of the total distance between specific skull landmarks such as
+  <ul> <li>Nasion – bridge of the nose</li>
+
+<li>Inion – back of the head</li>
+
+<li>Left and right preauricular points – near the ears</li>
+</ul>
+
+<li>This creates a proportional grid on the scalp</li>
+
+</ul>
+
+<h3>Electrode Locations Used</h3>
+
+<table class="course-table">
+
+<tr>
+<th>Electrode</th>
+<th>Brain Region</th>
+</tr>
+
+<tr>
+<td>Fp1</td>
+<td>Left frontal pole region</td>
+</tr>
+
+<tr>
+<td>Fp2</td>
+<td>Right frontal pole region</td>
+</tr>
+
+<tr>
+<td>C3</td>
+<td>Left motor cortex region</td>
+</tr>
+
+<tr>
+<td>C4</td>
+<td>Right motor cortex region</td>
+</tr>
+
+<tr>
+<td>P3</td>
+<td>Left parietal region</td>
+</tr>
+
+<tr>
+<td>P4</td>
+<td>Right parietal region</td>
+</tr>
+
+<tr>
+<td>O1</td>
+<td>Left occipital region</td>
+</tr>
+
+<tr>
+<td>O2</td>
+<td>Right occipital region</td>
+</tr>
+
+</table>
+<br>
+
+<h3>Brain Regions Covered</h3>
+
+<ul>
+<li>These electrodes allow recording of brain signals from frontal, motor, parietal, and occipital brain regions.</li>
+<li>The electrode placement ensures that signals from motor-related areas can be captured effectively.</li>
+</ul>
+
+<h3>Motor Imagery Detection</h3>
+
+<ul>
+<li>The C3 and C4 electrodes are located over the motor cortex, which controls voluntary hand movements.</li>
+<li>During motor imagery tasks:</li>
+<li>Imagining left-hand movement mainly affects signals around the C4 electrode.</li>
+<li>Imagining right-hand movement mainly affects signals around the C3 electrode.</li>
+<li>This difference in brain activity allows the machine learning model to classify motor imagery signals.</li>
+</ul>
+
+</div>
+
+</section>
+
+    <section id="robot-specs" class="container section">
+      <h2>Robot Specifications</h2>
+
+      <a class="sim-preview"
+      href="https://download.encycam.com/MachineMaker/online/index.html?app=Ency&mechanismGuid=%7B086DA394-09FD-4623-A990-32E35740A546%7D"
+target="_blank">
+
+<img src="robot.png" style="width: 300px; height: 300px;">
+
+</a>
+      
+      <div class="spec-layout">
+      <table class="course-table">
+        <tr>
+          <th>Type</th>
+          <td>Cobot</td>
+        </tr>
+
+        <tr>
+          <th>Brand</th>
+          <td>Doosan</td>
+        </tr>
+
+        <tr>
+          <th>Model</th>
+          <td>A0509</td>
+        </tr>
+
+        <tr>
+          <th>Axes</th>
+          <td>6</td>
+        </tr>
+
+        <tr>
+          <th>Payload</th>
+          <td>5 kg</td>
+        </tr>
+
+        <tr>
+          <th>Reach</th>
+          <td>900 mm</td>
+        </tr>
+
+        <tr>
+          <th>Repeatability</th>
+          <td>0.030 mm</td>
+        </tr>
+
+        <tr>
+          <th>Weight</th>
+          <td>21 kg</td>
+        </tr>
+
+        <tr>
+          <th>Speed at rated payload</th>
+          <td>1 m/s</td>
+        </tr>
+
+        <tr>
+          <th>IP rating</th>
+          <td>IP54</td>
+        </tr>
+
+        <tr>
+          <th>Operating temperature</th>
+          <td>-5 to 45 °C</td>
+        </tr>
+
+        <tr>
+          <th>Mounting orientation</th>
+          <td>Any Orientation</td>
+        </tr>
+
+        <tr>
+          <th>Controller</th>
+          <td>
+            Doosan Controller, DART Platform, Teach Pendant / Smart Pendant
+            (option)
+          </td>
+        </tr>
+
+        <tr>
+          <th>Power supply</th>
+          <td>DC 24V / Max 3A</td>
+        </tr>
+
+        <tr>
+          <th>Power consumption</th>
+          <td>370 W</td>
+        </tr>
+
+        <tr>
+          <th>Tool flange</th>
+          <td>
+            Digital I/O-X1 IN-2ch / Out-2ch, Phoenix connector 1424229 female
+          </td>
+        </tr>
+
+        <tr>
+          <th>Certifications</th>
+          <td>
+            ISO/TS 15066, ISO 10218-1/-2, PL d (ISO 13849-1), SIL 2 (IEC 62061),
+            CE, NRTL, KCs
+          </td>
+        </tr>
+
+        <tr>
+          <th>Safety functions</th>
+          <td>
+            Safety-Rated Stop (STO / SS1), Protective Stop, Joint Position
+            Monitoring, Joint Speed Monitoring, TCP Speed Monitoring, External
+            Force Monitoring, Collision Detection
+          </td>
+        </tr>
+
+        <tr>
+          <th>Communication interfaces</th>
+          <td>
+            Digital I/O (2 In / 2 Out), RS-485, ModbusTCP, PROFINET IO Device,
+            EtherNet/IP Adapter, TCP/IP
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="gripper" class="container section">
+
+<h2>DH Gripper</h2>
+
+<div class="gripper-layout">
+
+    <div class="gripper-image">
+        <img src="gripper.webp" alt="DH Robotics Gripper">
+    </div>
+
+    <div class="gripper-text">
+        <p>
+        The DH Robotics gripper is used as the end-effector of the robotic arm.
+        It enables precise gripping of objects during the pick-and-place task.
+        </p>
+
+        <ul>
+            <li>Two-finger parallel gripper design</li>
+            <li>High gripping precision</li>
+            <li>Compact and lightweight structure</li>
+            <li>Suitable for collaborative robots</li>
+            <li>Used to pick coloured cubes in the experiment</li>
+        </ul>
+    </div>
+
+</div>
+
+
+
+
+</section>
+
+<section id="camera" class="container section">
+
+<h2>Intel RealSense D435i Camera</h2>
+<div class="method-image">
+<img src="vision.png" alt="Intel RealSense D435i Camera" style="width: 350px;height: 275px;">
+</div>
+
+<div class="subsection">
+
+<h3>Overview</h3>
+<ul>
+<li>Intel RealSense D435i is a depth-sensing 3D camera used for object detection and spatial measurement.</li>
+<li>Uses stereo vision depth sensing with two infrared cameras.</li>
+<li>An infrared projector emits a dot pattern to improve depth accuracy.</li>
+<li>Produces a depth map where each pixel represents the distance from the camera.</li>
+</ul>
+
+<h3>Camera Data Streams</h3>
+<ul><li><b>The camera provides four main data streams:</b></li></ul>
+
+<ul>
+<li><strong>RGB Stream</strong> – standard color image used for object detection.</li>
+<li><strong>Depth Stream</strong> – pixel-wise distance measurements from the camera.</li>
+<li><strong>Infrared Stream</strong> – used internally for depth computation.</li>
+<li><strong>IMU Data</strong> – motion sensing using accelerometer and gyroscope.</li>
+</ul>
+
+<h3>Key Specifications</h3>
+
+<table class="course-table">
+<tr>
+<th>Feature</th>
+<th>Value</th>
+</tr>
+
+<tr>
+<td>Depth Technology</td>
+<td>Active Stereo Vision</td>
+</tr>
+
+<tr>
+<td>Depth Range</td>
+<td>~0.2 m – 10 m</td>
+</tr>
+
+<tr>
+<td>RGB Resolution</td>
+<td>Up to 1920 × 1080</td>
+</tr>
+
+<tr>
+<td>Depth Resolution</td>
+<td>Up to 1280 × 720</td>
+</tr>
+
+<tr>
+<td>Field of View</td>
+<td>~87° × 58°</td>
+</tr>
+
+<tr>
+<td>Frame Rate</td>
+<td>Up to 90 FPS</td>
+</tr>
+
+<tr>
+<td>Interface</td>
+<td>USB 3.0</td>
+</tr>
+
+</table>
+<br>
+<h3>Role in the System</h3>
+
+<ul>
+<li>Captures RGB images of objects in the workspace.</li>
+<li>Provides depth values (Z-coordinate) of detected objects.</li>
+<li>Used to determine the 3D position of the cube relative to the camera.</li>
+<li>The detected position is transformed from camera coordinates to robot base coordinates.</li>
+<li>Enables the robotic arm to accurately locate and pick objects.</li>
+</ul>
+
+<h3>Software Integration</h3>
+
+<ul>
+<li>The camera is controlled using Intel RealSense SDK and <strong>pyrealsense2</strong> in Python.</li>
+<li>Provides APIs for streaming RGB and depth frames.</li>
+<li>Allows access to pixel-wise depth values for object localization.</li>
+</ul>
+
+</div>
+
+</section>
+
+<section id="ros" class="container section">
+
+<h2>Robot Operating System (ROS)</h2>
+
+<div class="subsection">
+
+<h3>Overview</h3>
+<ul>
+<li>Robot Operating System (ROS) is an open-source software framework used for developing robotic applications.</li>
+<li>It provides tools and libraries for robot control, communication, and data processing.</li>
+<li>ROS allows different parts of a robotic system to work together through a modular architecture.</li>
+<li>The framework follows a node-based architecture.</li>
+<li>A node is an independent program that performs a specific task within the robotic system.</li>
+</ul>
+
+<h3>ROS Node Architecture</h3>
+
+
+<ul><li><b>Examples of nodes used in robotics systems include:</b></li></ul>
+<ul>
+<li><strong>Camera Node</strong> – handles image acquisition and processing.</li>
+<li><strong>Robot Control Node</strong> – generates robot motion commands.</li>
+<li><strong>Sensor Processing Node</strong> – processes data from sensors.</li>
+</ul>
+
+<h3>Communication Model</h3>
+
+<ul>
+<li>ROS uses a publish–subscribe communication model.</li>
+<li>Nodes communicate with each other through communication channels called <strong>topics</strong>.</li>
+<li>Data is published by one node and subscribed to by other nodes that require the information.</li>
+<li>This architecture enables asynchronous and real-time communication between different modules.</li>
+</ul>
+
+<h3>Role in the Project</h3>
+
+<ul>
+<li>ROS is used to control and communicate with the robotic arm.</li>
+<li>It manages the interaction between multiple subsystems including:</li>
+<li>Camera data processing</li>
+<li>Object detection module</li>
+<li>Robot motion control</li>
+<li>ROS enables real-time communication between perception and robot control modules.</li>
+</ul>
+
+</div>
+
+</section>
+
+<section id="doosan-api" class="container section">
+
+<h2>Doosan Robot API (DSR_ROBOT)</h2>
+
+<p>
+Doosan Robot API (DSR_ROBOT) is a programming interface used to control <strong>Doosan Robotics collaborative robot arms</strong>. 
+It provides functions for robot motion control, position reading, and task execution. 
+Developers can control the robot using Python or ROS-based applications for seamless integration with perception and planning systems.
+</p>
+<br>
+<div class="subsection">
+
+<h3>Robot Motion Control</h3>
+
+<p>The API provides commands to move the robot in joint space and Cartesian space.</p><br>
+
+<p><strong>Common motion commands include:</strong></p><br>
+
+<ul>
+<li><strong>movej()</strong> – moves the robot using joint angles.</li>
+<li><strong>movel()</strong> – moves the robot along a straight line in Cartesian space.</li>
+</ul>
+
+<p>These commands allow the robot to reach specific positions accurately.</p>
+
+</div>
+
+<div class="subsection">
+
+<h3>Position and State Monitoring</h3>
+
+<p>The API allows reading the robot's current position and status.</p><br
+
+<p><strong>Functions such as:</strong></p><br>
+
+<ul>
+<li><strong>get_posx()</strong> – returns the robot's current Cartesian pose.</li>
+<li><strong>get_posj()</strong> – returns the robot's current joint angles.</li>
+</ul>
+
+<p>This information is used for feedback and motion planning, enabling the robot to adjust its behavior based on real-time position data.</p>
+
+</div>
+
+</section>
+
+<section id="user-funcs" class="container section">
+  <h2>User Defined Robot Control Functions</h2>
+
+  <h3>go_search</h3>
+  <ul>
+<li> makes the robot go to the search area</li>
+</ul>
+<h3>go_rest</h3>
+<ul>
+  
+<li> moves the robot to a resting position.</li>
+</ul>
+<h3>update_camera</h3>
+<ul>
+<li> gets the latest feed from the camera</li>
+<li> calls align_camera_x and align_camera_y functions</li>
+<li> Also makes the robot move to the cube after aligning</li>
+</ul>
+<h3>align_camera_x, align_camera_y</h3>
+<ul>
+  
+<li>aligns the cube to 0,0 in x and y axis of camera</li>
+<li>that is the cube will be right above the camera</li> 
+</ul>
+
+<h3>eeg_loop</h3>
+<ul>
+  
+<li>receives the eeg signal stream and passes it to the eeg classification function</li>
+<li>with the classified output it tells the robot which cube to move to</li> 
+</ul>
+
+
+</section>
+
+
+    <section id="timeline" class="container section">
+      <h2>Week-wise Timeline</h2>
+      <div class="timeline-progress">
+
+  <div class="step">
+    <div class="circle"></div>
+    <p><b>Week 1</b><br>Experimental Design</p>
+  </div>
+
+  <div class="step">
+    <div class="circle"></div>
+    <p><b>Week 2</b><br>Data Acquisition & Model Training</p>
+  </div>
+
+  <div class="step">
+    <div class="circle"></div>
+    <p><b>Week 3</b><br>Basic Robot Control</p>
+  </div>
+
+  <div class="step">
+    <div class="circle"></div>
+    <p><b>Week 4</b><br>Object Detecting and Picking</p>
+  </div>
+
+  <div class="step">
+    <div class="circle"></div>
+    <p><b>Week 5</b><br>Integration with EEG control</p>
+  </div>
+
+</div>
+    </section>
+
+    <section id="results" class="container section">
+      <h2>Results &amp; Discussion</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Classification Accuracy</h3>
+          <p>
+            Achieved 94% average accuracy in classifying left vs right hand motor imagery.
+          </p>
+        </div>
+        <div class="card">
+          <h3>System Integration Status</h3>
+          <p>
+            All subsystems successfully integrated and communicating in real
+            time.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Challenges Faced</h3>
+          <p>
+            Noise in EEG signals and calibration of vision system were the main
+            hurdles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="references" class="container section">
+      <h2>References</h2>
+      <ol>
+        <li>
+          H. A. Shedeed, M. F. Issa and S. M. El-sayed, "Brain EEG signal
+          processing for controlling a robotic arm," 2013 8th International
+          Conference on Computer Engineering & Systems (ICCES), Cairo, Egypt,
+          2013, pp. 152-157, doi: 10.1109/ICCES.2013.6707191.
+        </li>
+        <br />
+        <li>
+          P. Pelayo, H. Murthy and K. George, "Brain-Computer
+          InterfaceControlled Robotic Arm to Improve Quality of Life," 2018
+          IEEEInternational Conference on Healthcare Informatics (ICHI),
+          NewYork, NY, USA, 2018, pp. 398-399, doi: 10.1109/ICHI.2018.00072.
+        </li>
+      </ol>
+    </section>
+
+    <section id="demo-video" class="container section">
+  <h2>Project Demonstration</h2>
+
+  <div class="video-container">
+
+    <video controls>
+      <source src="simu.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+  </div>
+
+</section>
+
+    <section id="team" class="container section">
+  <h2>Done By</h2>
+
+  <div class="team-cards">
+
+    <div class="team-card">
+      <h3>Anantha Krishna S K</h3>
+      <p>CB.SC.U4AIE24102</p>
+    </div>
+
+    <div class="team-card">
+      <h3>Sri Ram Krishna M</h3>
+      <p>CB.SC.U4AIE24127</p>
+    </div>
+
+    <div class="team-card">
+      <h3>Devi Sri Soumith</h3>
+      <p>CB.SC.U4AIE24155</p>
+    </div>
+
+    <div class="team-card">
+      <h3>Yogesh J K</h3>
+      <p>CB.SC.U4AIE24161</p>
+    </div>
+
+  </div>
+</section>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 EEG Robotic Arm Project.  </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
