@@ -169,8 +169,3 @@ python eeg_robot.py
 -   DH-Robotics PGE100 gripper
 
 ------------------------------------------------------------------------
-
-# 👨‍💻 Author
-
-**Yogesh**\
-Robotics \| Brain Computer Interface \| Machine Learning
